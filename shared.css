@@ -1,0 +1,48 @@
+/* Общие элементы всех страниц: верхняя панель с логотипом Альфа-Банка и хаб */
+
+.topbar{position:relative;z-index:11}
+.topbar__in{max-width:var(--max);margin:0 auto;padding:14px var(--gut) 0;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:inline-flex;align-items:center;gap:10px;color:var(--white);text-decoration:none;font-weight:700;font-size:17px;letter-spacing:-0.01em}
+.brand__logo{width:22px;height:auto;fill:currentColor;flex:0 0 auto}
+.topbar__link{color:var(--white);text-decoration:none;font-size:14px;padding:8px 14px;border-radius:999px;border:1.5px solid var(--on-red-line);transition:background-color var(--t-fast) var(--ease),color var(--t-fast) var(--ease)}
+.topbar__link:hover{background:var(--white);color:var(--red)}
+
+/* ---------- хаб ---------- */
+.hub{min-height:100svh;display:flex;flex-direction:column;position:relative;overflow:hidden;background:var(--red);color:var(--white)}
+.hub__ghost{position:absolute;right:-18vmin;bottom:-14vmin;width:78vmin;max-width:620px;fill:rgba(255,255,255,.08);pointer-events:none;animation:ghost 14s var(--ease) infinite alternate}
+@keyframes ghost{from{transform:translate3d(0,0,0) rotate(0)}to{transform:translate3d(-3vmin,-4vmin,0) rotate(-3deg)}}
+.hub__in{position:relative;flex:1;display:flex;flex-direction:column;max-width:960px;width:100%;margin:0 auto;padding:clamp(28px,6vh,64px) var(--gut) 32px}
+.hub__logo{width:clamp(56px,12vw,84px);fill:var(--white);overflow:visible}
+.hub__logo .bar{transform-origin:left center;transform:scaleX(0);animation:barIn .7s .15s var(--ease) forwards}
+.hub__logo .letter{opacity:0;transform:translateY(18px);animation:letterIn .8s .35s var(--ease) forwards}
+@keyframes barIn{to{transform:scaleX(1)}}
+@keyframes letterIn{to{opacity:1;transform:none}}
+.hub__title{font-size:clamp(40px,9vw,88px);line-height:.95;letter-spacing:-0.035em;margin-top:clamp(28px,6vh,56px)}
+.hub__title span{display:block;opacity:0;transform:translateY(24px);animation:letterIn .8s var(--ease) forwards}
+.hub__title span:nth-child(1){animation-delay:.5s}.hub__title span:nth-child(2){animation-delay:.62s}
+.hub__lead{margin-top:18px;font-size:clamp(17px,2.2vw,21px);color:var(--on-red-2);max-width:36ch;opacity:0;animation:letterIn .8s .8s var(--ease) forwards}
+.hub__grid{display:grid;gap:14px;margin-top:auto;padding-top:40px}
+@media (min-width:760px){.hub__grid{grid-template-columns:1fr 1fr;gap:18px}}
+.door{position:relative;display:flex;flex-direction:column;gap:10px;min-height:220px;padding:24px;border-radius:var(--r-lg);text-decoration:none;color:var(--ink);background:var(--white);overflow:hidden;opacity:0;transform:translateY(28px);animation:letterIn .9s var(--ease) forwards;transition:transform var(--t-med) var(--ease),box-shadow var(--t-med) var(--ease)}
+.door:nth-child(1){animation-delay:.95s}.door:nth-child(2){animation-delay:1.1s}
+.door--ink{background:var(--ink);color:var(--white)}
+.door__num{font-weight:700;font-size:clamp(64px,10vw,104px);line-height:.85;letter-spacing:-0.04em;color:var(--red)}
+.door--ink .door__num{color:var(--white)}
+.door__t{font-weight:700;font-size:22px;line-height:1.15;margin-top:auto}
+.door__s{font-size:15px;color:var(--grey)}
+.door--ink .door__s{color:rgba(255,255,255,.7)}
+.door__go{position:absolute;right:20px;top:20px;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:var(--red);color:var(--white);font-size:24px;transition:transform var(--t-med) var(--ease)}
+.door--ink .door__go{background:var(--white);color:var(--ink)}
+.door::after{content:"";position:absolute;inset:auto 0 0 0;height:6px;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform var(--t-med) var(--ease)}
+@media (hover:hover){
+  .door:hover{transform:translateY(-6px);box-shadow:0 24px 48px -24px rgba(0,0,0,.45)}
+  .door:hover .door__go{transform:rotate(-45deg) scale(1.06)}
+  .door:hover::after{transform:scaleX(1)}
+}
+.door:active{transform:scale(.985)}
+.hub__foot{margin-top:22px;font-size:13px;color:var(--on-red-2)}
+
+@media (prefers-reduced-motion:reduce){
+  .hub__logo .bar,.hub__logo .letter,.hub__title span,.hub__lead,.door{opacity:1;transform:none;animation:none}
+  .hub__ghost{animation:none}
+}

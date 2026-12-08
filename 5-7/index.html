@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#EF3124">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<title>Этапы 5–7: Альфа-Бизнес для селлеров</title>
+<meta name="description" content="Интерактивное приложение к защите этапов 5–7: коммуникации, email-рассылка, гипотезы и опрос по модели Кано">
+<link rel="preload" href="/fonts/StyreneAWeb-Bold.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="/fonts/StyreneAWeb-Medium.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/shared.css">
+<link rel="stylesheet" href="/s57.css">
+</head>
+<body>
+<a class="skip" href="#main">К содержанию</a>
+
+<div class="topbar surface-red"><div class="topbar__in"><a class="brand" href="/" aria-label="Все версии сайта"><svg class="brand__logo" viewBox="0 0 79 120" aria-hidden="true"><path d="M78.8479 103.616H0V120H78.8479V103.616Z"/><path d="M53.8567 12.0022C51.6101 5.29592 49.0179 0 40.1375 0C31.2571 0 28.5032 5.27363 26.134 12.0022L1.73929 81.3565H17.9169L23.5473 64.8667H54.6762L59.8996 81.3565H77.103L53.8512 12.0022H53.8567ZM28.2635 50.9412L39.3236 18.073H39.7306L50.1774 50.9412H28.2635Z"/></svg><span>Альфа-Бизнес</span></a><a class="topbar__link" href="/3-4">← Этапы 3–4</a></div></div>
+
+<header class="hero surface-red" id="top">
+  <div class="wrap">
+    <h1 class="hero__title">Коммуникации, рассылка и&nbsp;гипотезы</h1>
+    <span class="sig sig--lg" aria-hidden="true"></span>
+    <p class="hero__lead">Этапы 5–7</p>
+    <dl class="stats">
+      <div class="stat"><dt><span data-count="11">11</span></dt><dd>поводов в плане коммуникаций</dd></div>
+      <div class="stat"><dt><span data-count="10">10</span></dt><dd>писем для разных подписчиков</dd></div>
+      <div class="stat"><dt><span data-count="15">15</span></dt><dd>триггерных сценариев</dd></div>
+      <div class="stat"><dt><span data-count="45">45</span></dt><dd>гипотез с ICE и RICE</dd></div>
+    </dl>
+    <figure class="jtbd">
+      <figcaption>Сообщение во всех каналах</figcaption>
+      <blockquote class="ticker" aria-label="Рост, который вы контролируете"><span>«Рост, который вы контролируете»</span></blockquote>
+    </figure>
+  </div>
+</header>
+
+<nav class="nav" aria-label="Разделы">
+  <div class="nav__track">
+    <a class="nav__chip" href="#funnel">Воронка</a>
+    <a class="nav__chip" href="#content">Контент</a>
+    <a class="nav__chip" href="#club">Клуб</a>
+    <a class="nav__chip" href="#popup">Подписка</a>
+    <a class="nav__chip" href="#triggers">Триггеры</a>
+    <a class="nav__chip" href="#letters">Письма</a>
+    <a class="nav__chip" href="#gaps">Разрывы</a>
+    <a class="nav__chip" href="#ice">Гипотезы</a>
+    <a class="nav__chip" href="#kano">Кано</a>
+  </div>
+</nav>
+
+<main id="main">
+
+<section class="sec surface-paper" id="funnel" aria-labelledby="h-funnel">
+  <div class="wrap">
+    <p class="sec__num sec__num--red">Этап 5. Коммуникации</p>
+    <h2 id="h-funnel">Шесть шагов воронки</h2>
+    <span class="sig sig--red" aria-hidden="true"></span>
+    <p class="hint hint--ink">Нажмите на шаг</p>
+    <div class="funnel" id="funnel-steps" role="tablist" aria-label="Шаги воронки"></div>
+    <div class="panel panel--white" id="funnel-card" aria-live="polite"></div>
+    <h3 class="sub sub--ink">Что контролируем</h3>
+    <div class="chips" id="kpi"></div>
+  </div>
+</section>
+
+<section class="sec surface-red" id="content" aria-labelledby="h-content">
+  <div class="wrap">
+    <p class="sec__num">Этап 5. Контент</p>
+    <h2 id="h-content">Контент под готовность селлера</h2>
+    <span class="sig" aria-hidden="true"></span>
+    <label class="range range--light" for="hunt">
+      <span class="range__top"><span>Лестница Ханта</span><output id="huntOut" for="hunt">1 из 5</output></span>
+      <input id="hunt" type="range" min="1" max="5" step="1" value="1">
+    </label>
+    <div class="ladder" id="ladder" aria-hidden="true"></div>
+    <div class="panel panel--white" id="huntCard" aria-live="polite"></div>
+
+    <h3 class="sub">Контент-микс бренда</h3>
+    <div class="mix">
+      <svg class="mix__svg" viewBox="0 0 200 200" id="mixSvg" role="group" aria-label="Доли контента"></svg>
+      <div class="mix__legend" id="mixLegend" role="tablist" aria-label="Тип контента"></div>
+    </div>
+    <p class="mix__note" id="mixNote" aria-live="polite"></p>
+
+    <h3 class="sub">11 поводов на пути селлера</h3>
+    <div class="phases" id="phases" role="tablist" aria-label="Этап пути"></div>
+    <ol class="reasons" id="reasons"></ol>
+  </div>
+</section>
+
+<section class="sec surface-paper" id="club" aria-labelledby="h-club">
+  <div class="wrap">
+    <p class="sec__num sec__num--red">Этап 5. Сообщество</p>
+    <h2 id="h-club">Альфа Клуб селлеров</h2>
+    <span class="sig sig--red" aria-hidden="true"></span>
+    <div class="seg seg--ink" id="shareSeg" role="tablist" aria-label="Доли контента">
+    </div>
+    <div class="shares" id="shares"></div>
+    <p class="hint hint--ink shares__note">О продукте в клубе говорим, только когда участник спросил сам</p>
+
+    <h3 class="sub sub--ink">Неделя в клубе</h3>
+    <div class="days" id="days" role="tablist" aria-label="День недели"></div>
+    <div class="panel panel--red" id="dayCard" aria-live="polite"></div>
+
+    <h3 class="sub sub--ink">Пилот на 8 недель</h3>
+    <div class="weeks" id="weeks" role="tablist" aria-label="Неделя пилота"></div>
+    <div class="panel panel--white" id="weekCard" aria-live="polite"></div>
+
+    <h3 class="sub sub--ink">Как работает разбор</h3>
+    <ol class="flow" id="caseFlow"></ol>
+  </div>
+</section>
+
+<section class="sec surface-red" id="popup" aria-labelledby="h-popup">
+  <div class="wrap">
+    <p class="sec__num">Этап 6. Email-маркетинг</p>
+    <h2 id="h-popup">Три способа собрать подписчиков</h2>
+    <span class="sig" aria-hidden="true"></span>
+    <div class="seg" id="waySeg" role="tablist" aria-label="Способ"></div>
+    <div class="panel panel--white" id="wayCard" aria-live="polite"></div>
+
+    <h3 class="sub">Попробуйте popup</h3>
+    <p class="hint">Так форма выглядит на телефоне. Данные никуда не отправляются</p>
+    <button class="btn btn--white" id="popOpen" type="button">Показать popup</button>
+    <ul class="ledger" id="popRules"></ul>
+  </div>
+  <div class="sheet" id="sheet" hidden>
+    <div class="sheet__bg" data-close></div>
+    <div class="sheet__card" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+      <button class="sheet__x" type="button" data-close aria-label="Закрыть">×</button>
+      <div id="sheetBody"></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec surface-paper" id="triggers" aria-labelledby="h-trig">
+  <div class="wrap">
+    <p class="sec__num sec__num--red">Этап 6. Триггеры</p>
+    <h2 id="h-trig">15 сценариев по этапам CJM</h2>
+    <span class="sig sig--red" aria-hidden="true"></span>
+    <div class="formula" aria-label="Формула сценария"><span>Событие</span><span>Задержка</span><span>Письмо</span><span>Стоп</span></div>
+    <div class="stages" id="stages" role="tablist" aria-label="Этап CJM"></div>
+    <div id="scen" aria-live="polite"></div>
+    <p class="hint hint--ink cap">Не больше двух маркетинговых писем за 7 дней. Сервисные письма идут отдельно</p>
+  </div>
+</section>
+
+<section class="sec surface-white" id="letters" aria-labelledby="h-let">
+  <div class="wrap">
+    <p class="sec__num sec__num--red">Этап 6. Письма</p>
+    <h2 id="h-let">10 писем для разных подписчиков</h2>
+    <span class="sig sig--red" aria-hidden="true"></span>
+    <p class="hint hint--ink">Нажмите на письмо</p>
+    <ul class="inbox" id="inbox"></ul>
+
+    <h3 class="sub sub--ink">Письмо №1 в Unisender</h3>
+    <div class="letter">
+      <img class="letter__img" src="/img/letter.webp" width="648" height="1200" loading="lazy" alt="Приветственное письмо Альфа-Бизнеса: кнопка «Скачать гайд», блок «Что внутри гайда», кнопка «Рассчитать прибыль» и футер с отпиской">
+      <ol class="letter__marks" id="letterMarks"></ol>
+    </div>
+  </div>
+</section>
+
+<section class="sec surface-red" id="gaps" aria-labelledby="h-gaps">
+  <div class="wrap">
+    <p class="sec__num">Этап 7. Гипотезы</p>
+    <h2 id="h-gaps">Пять разрывов и 15 вопросов HMW</h2>
+    <span class="sig" aria-hidden="true"></span>
+    <div class="gapnav" id="gapNav" role="tablist" aria-label="Разрыв"></div>
+    <div id="gapCard" aria-live="polite"></div>
+  </div>
+</section>
+
+<section class="sec surface-paper" id="ice" aria-labelledby="h-ice">
+  <div class="wrap">
+    <p class="sec__num sec__num--red">Этап 7. Приоритеты</p>
+    <h2 id="h-ice">45 гипотез: ICE и RICE</h2>
+    <span class="sig sig--red" aria-hidden="true"></span>
+    <div class="storm" id="storm"></div>
+    <div class="formulas"><p><b>ICE</b> = Impact × Confidence − Effort</p><p><b>RICE</b> = ICE ÷ Effort</p></div>
+    <div class="chart chart--paper"><svg id="scatter" viewBox="0 0 340 260" role="group" aria-label="Топ-10 гипотез: ICE по горизонтали, RICE по вертикали"></svg></div>
+    <div class="panel panel--white" id="iceCard" aria-live="polite"></div>
+    <div class="seg seg--ink" id="sortSeg" role="tablist" aria-label="Сортировка">
+    </div>
+    <ol class="rank" id="rank"></ol>
+    <p class="hint hint--ink cap">Effort = часы команды × 2 тыс. ₽. Все цифры – экспертная оценка</p>
+
+    <h3 class="sub sub--ink">HADI для гипотезы 1.5</h3>
+    <div class="hadi" id="hadi" role="tablist" aria-label="Шаг HADI"></div>
+    <div class="panel panel--ink" id="hadiCard" aria-live="polite"></div>
+  </div>
+</section>
+
+<section class="sec surface-ink" id="kano" aria-labelledby="h-kano">
+  <div class="wrap">
+    <p class="sec__num sec__num--red">Этап 7. Опрос</p>
+    <h2 id="h-kano">Три фичи и модель Кано</h2>
+    <span class="sig sig--red" aria-hidden="true"></span>
+    <div class="seg" id="featSeg" role="tablist" aria-label="Фича"></div>
+    <div class="feat" id="featCard" aria-live="polite"></div>
+
+    <h3 class="sub">Ответьте как селлер</h3>
+    <div class="kq">
+      <p class="kq__q">Если фича есть, вы…</p>
+      <div class="kq__opts" id="kYes" role="radiogroup" aria-label="Если фича есть"></div>
+      <p class="kq__q">Если фичи нет, вы…</p>
+      <div class="kq__opts" id="kNo" role="radiogroup" aria-label="Если фичи нет"></div>
+    </div>
+    <div class="kres" id="kRes" aria-live="polite"></div>
+    <p class="hint cap">Ответы селлеров ещё собираются. Итог по каждой фиче – самая частая категория</p>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot surface-red">
+  <div class="wrap">
+    <p class="final__phrase">Рост, который вы контролируете</p>
+    <a class="btn btn--white" href="#top">Наверх</a>
+  </div>
+</footer>
+
+<script src="/s57.js" defer></script>
+</body>
+</html>

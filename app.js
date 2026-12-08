@@ -26,7 +26,7 @@
     const t0 = performance.now(), dur = 1200;
     const tick = now => {
       const p = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - p, 3);
-      el.textContent = pre + (to * e).toFixed(dec).replace('.', ',') + suf;
+      el.textContent = pre + (to * e).toFixed(dec).replace('.', el.dataset.sep || ',') + suf;
       if (p < 1) requestAnimationFrame(tick);
     };
     requestAnimationFrame(tick);
