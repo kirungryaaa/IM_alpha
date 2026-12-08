@@ -13,7 +13,7 @@
 
 /* ---------- воронка ---------- */
 .funnel{display:grid;gap:6px;justify-items:center}
-.funnel__step{width:var(--w);min-height:52px;border:0;border-radius:14px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px;padding:8px 14px;text-align:left;color:var(--white);transition:transform var(--t-fast) var(--ease),box-shadow var(--t-fast) var(--ease),width var(--t-med) var(--ease)}
+.funnel__step{width:var(--w);min-height:52px;border:0;border-radius:14px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px;padding:8px 14px;text-align:left;color:var(--white);transition:transform var(--t-fast) var(--ease),box-shadow var(--t-fast) var(--ease)}
 .funnel__step.is-l1{background:var(--red)}
 .funnel__step.is-l2{background:var(--red-deep)}
 .funnel__step.is-l3{background:var(--ink)}
